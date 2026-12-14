@@ -96,6 +96,9 @@ export type Dictionary = {
     allPosts: string;
     updated: string;
     by: string;
+    intro: string;
+    topicsHeading: string;
+    topics: { heading: string; body: string; slugs: string[] }[];
   };
   about: {
     title: string;
@@ -267,13 +270,42 @@ const en: Dictionary = {
     eyebrow: 'Blog',
     heading: 'Notes on food, dates and waste',
     description:
-      'Practical guides on food storage, expiration dates and cutting food waste — from the team behind Expiroo.',
+      'Practical guides on food storage, expiration dates and cutting food waste, written by the developer of Expiroo.',
     empty: 'No articles yet — check back soon.',
     minRead: 'min read',
     related: 'Keep reading',
     allPosts: 'All articles',
     updated: 'Updated',
     by: 'By',
+    intro:
+      'Guides on reading the dates on food labels, keeping food fresh for longer and throwing less of it away. Each guide is based on official sources such as the USDA, the FDA and WRAP, and gets updated when the guidance changes.',
+    topicsHeading: 'Where to start',
+    topics: [
+      {
+        heading: 'Dates on the label',
+        body: 'Best before is about quality, use by is about safety, and the US uses its own mix of terms. What each date means and when it matters.',
+        slugs: ['best-before-vs-use-by'],
+      },
+      {
+        heading: 'How long food keeps',
+        body: 'Fridge times for meat, dairy, eggs and leftovers, and what to check before you eat something that is past its date.',
+        slugs: [
+          'how-long-does-food-last-in-the-fridge',
+          'how-long-are-eggs-good-after-expiration-date',
+          'how-long-is-yogurt-good-after-expiration-date',
+        ],
+      },
+      {
+        heading: 'Food waste',
+        body: 'How much food households throw away, what it costs and where most of it comes from, with the source for every figure.',
+        slugs: ['food-waste-statistics'],
+      },
+      {
+        heading: 'Keeping track of what you have',
+        body: 'How the Android apps for tracking expiry dates compare, and how to set up Expiroo step by step.',
+        slugs: ['best-pantry-expiry-tracker-apps', 'join-expiroo-beta'],
+      },
+    ],
   },
   about: {
     title: 'About Expiroo · Who writes these guides',
@@ -464,13 +496,42 @@ const es: Dictionary = {
     eyebrow: 'Blog',
     heading: 'Notas sobre comida, fechas y desperdicio',
     description:
-      'Guías prácticas sobre conservación de alimentos, fechas de vencimiento y cómo desperdiciar menos — del equipo de Expiroo.',
+      'Guías prácticas sobre conservación de alimentos, fechas de vencimiento y cómo desperdiciar menos, escritas por el desarrollador de Expiroo.',
     empty: 'Todavía no hay artículos — vuelve pronto.',
     minRead: 'min de lectura',
     related: 'Sigue leyendo',
     allPosts: 'Todos los artículos',
     updated: 'Actualizado',
     by: 'Por',
+    intro:
+      'Guías para entender las fechas de las etiquetas, conservar mejor la comida y botar menos de lo que compras. Cada guía se basa en fuentes oficiales como la AESAN, el USDA o la NOM-051 de México, y se actualiza cuando cambian las recomendaciones.',
+    topicsHeading: 'Por dónde empezar',
+    topics: [
+      {
+        heading: 'Las fechas de la etiqueta',
+        body: 'La fecha de caducidad habla de seguridad y la de consumo preferente, de calidad. Qué significa cada una y qué hacer con un producto vencido.',
+        slugs: ['fecha-de-caducidad-vs-consumo-preferente', 'producto-vencido-se-puede-consumir'],
+      },
+      {
+        heading: 'Cuánto dura cada alimento',
+        body: 'Tiempos en el refrigerador para carne, lácteos, huevos y sobras, y cómo saber si la leche o el yogur siguen bien después de la fecha.',
+        slugs: [
+          'cuanto-dura-la-comida-en-el-refrigerador',
+          'leche-vencida-se-puede-tomar',
+          'se-puede-comer-yogur-caducado',
+        ],
+      },
+      {
+        heading: 'Desperdicio de alimentos',
+        body: 'Cuánta comida se tira en los hogares de España y qué cambia con la nueva ley, con la fuente de cada dato.',
+        slugs: ['desperdicio-alimentos-espana'],
+      },
+      {
+        heading: 'Llevar el control',
+        body: 'Cómo se comparan las apps de Android para controlar fechas de vencimiento y cómo configurar Expiroo paso a paso.',
+        slugs: ['mejores-apps-control-fecha-caducidad-android', 'join-expiroo-beta'],
+      },
+    ],
   },
   about: {
     title: 'Sobre Expiroo · Quién escribe estas guías',
@@ -666,13 +727,38 @@ const de: Dictionary = {
     eyebrow: 'Blog',
     heading: 'Notizen zu Lebensmitteln, Daten und Verschwendung',
     description:
-      'Praktische Ratgeber zu Lebensmitteln, Haltbarkeit und weniger Verschwendung — vom Team hinter Expiroo.',
+      'Praktische Ratgeber zu Lebensmitteln, Haltbarkeit und weniger Verschwendung, geschrieben vom Entwickler von Expiroo.',
     empty: 'Noch keine Artikel — schau bald wieder vorbei.',
     minRead: 'Min. Lesezeit',
     related: 'Weiterlesen',
     allPosts: 'Alle Artikel',
     updated: 'Aktualisiert',
     by: 'Von',
+    intro:
+      'Ratgeber zu MHD und Verbrauchsdatum, zur richtigen Lagerung und dazu, wie du weniger wegwirfst. Jeder Beitrag stützt sich auf offizielle Quellen wie die Verbraucherzentrale, das BZfE und das BfR und wird aktualisiert, wenn sich die Empfehlungen ändern.',
+    topicsHeading: 'Hier anfangen',
+    topics: [
+      {
+        heading: 'Die Daten auf der Packung',
+        body: 'Das MHD sagt etwas über die Qualität, das Verbrauchsdatum über die Sicherheit. Was beide bedeuten und wie du prüfst, ob etwas noch gut ist.',
+        slugs: ['mhd-verbrauchsdatum-unterschied', 'mhd-abgelaufen-noch-essbar'],
+      },
+      {
+        heading: 'Wie lange was hält',
+        body: 'Haltbarkeiten im Kühlschrank für Fleisch, Geflügel und Eier, und worauf du bei Eiern und Müsli nach dem MHD achtest.',
+        slugs: ['lebensmittel-haltbarkeit-kuehlschrank', 'eier-mhd-abgelaufen', 'muesli-nach-mhd'],
+      },
+      {
+        heading: 'Vorrat und Verschwendung',
+        body: 'Wie du einen Notvorrat nach der BBK-Checkliste anlegst und rotierst, und wie viel in Deutschland weggeworfen wird, mit Quelle zu jeder Zahl.',
+        slugs: ['notvorrat-anlegen-rotieren', 'lebensmittelverschwendung-deutschland-zahlen'],
+      },
+      {
+        heading: 'Den Überblick behalten',
+        body: 'Welche Android-Apps für das Haltbarkeitsdatum es gibt und wie du Expiroo Schritt für Schritt einrichtest.',
+        slugs: ['apps-gegen-lebensmittelverschwendung', 'join-expiroo-beta'],
+      },
+    ],
   },
   about: {
     title: 'Über Expiroo · Wer diese Ratgeber schreibt',
