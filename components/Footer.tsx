@@ -55,6 +55,9 @@ export function Footer({ locale, dict }: { locale: Locale; dict: Dictionary }) {
             <Link href={`/${locale}/contact`} className={linkClass}>
               {f.contact}
             </Link>
+            <Link href={`/${locale}/about`} className={linkClass}>
+              {f.about}
+            </Link>
             {f.alternatives && (
               <Link href={`/${locale}/alternatives`} className={linkClass}>
                 {f.alternatives}

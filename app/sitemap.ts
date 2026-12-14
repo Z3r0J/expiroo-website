@@ -3,10 +3,13 @@ import { SEO_TEMPLATE_UPDATED, SITE_URL } from '@/lib/config';
 import { defaultLocale, locales, type Locale } from '@/lib/i18n';
 import { getLatestPosts, getPostSlugs, getPosts } from '@/lib/posts';
 
+// Last content change of the About page (bump by hand when its copy changes).
+const ABOUT_UPDATED = '2026-12-14';
+
 // Indexable static routes that exist in every locale. Contact and legal pages
 // are noindex boilerplate, so they stay out of the sitemap (still linked from
 // the footer).
-const SHARED_PATHS = ['', '/blog'] as const;
+const SHARED_PATHS = ['', '/blog', '/about'] as const;
 
 // Alternates for a route, restricted to the locales that really have it, plus
 // x-default=en (plan correction C2 — never point at a URL that would 404).
@@ -42,7 +45,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
         // Home lists the latest posts inside the shared template; the blog
         // index changes only when a post does.
         lastModified:
-          path === '' ? laterDate(newest, SEO_TEMPLATE_UPDATED) : newest || undefined,
+          path === ''
+            ? laterDate(newest, SEO_TEMPLATE_UPDATED)
+            : path === '/about'
+              ? ABOUT_UPDATED
+              : newest || undefined,
         alternates: { languages },
       });
     }

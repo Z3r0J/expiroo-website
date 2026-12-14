@@ -14,7 +14,7 @@ export const SITE_URL = 'https://expiroo.app';
 // sitemap <lastmod> of posts and home pages. Bump it by hand in the deploy that
 // changes that template; never derive it from `new Date()` (a build date is not
 // a content change).
-export const SEO_TEMPLATE_UPDATED = '2026-11-19';
+export const SEO_TEMPLATE_UPDATED = '2026-12-14';
 
 // Public Google Play listing (live since 2026-11-18). Every download CTA
 // (`PlayButton`) links here directly.
@@ -27,4 +27,8 @@ export const CONTACT_EMAIL = 'support@expiroo.app';
 // Parent company / publisher. Exact spelling verified in the parent site's ©
 // line; a proper noun — never translated.
 export const PARENT_COMPANY = 'FusionCore Apps';
+
+// Author of the blog posts: byline on every post, Person in Article JSON-LD and
+// the About page. A public name, chosen by the site owner.
+export const AUTHOR_NAME = 'Jean Carlos Reyes';
 export const PARENT_COMPANY_URL = 'https://www.fusioncoreapps.com/';
