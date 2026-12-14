@@ -2,6 +2,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import matter from 'gray-matter';
 import { locales, type Locale } from './i18n';
+import { postTranslations } from './routes';
 
 export type PostFrontmatter = {
   title: string;
@@ -115,11 +116,21 @@ export function getPost(locale: Locale, slug: string): Post | null {
   return { ...toMeta(locale, slug, data), content };
 }
 
-/** Locales in which a given slug exists — drives hreflang alternates (C2). */
-export function getLocalesForSlug(slug: string): Locale[] {
-  return locales.filter((l) =>
-    fs.existsSync(path.join(blogDir(l), `${slug}.mdx`)),
-  );
+/**
+ * Locale → slug for every version of a post that really exists, the viewed one
+ * included — drives hreflang and sitemap alternates (C2: never point at a URL
+ * that would 404).
+ */
+export function getPostTranslations(
+  locale: Locale,
+  slug: string,
+): Partial<Record<Locale, string>> {
+  const translations: Partial<Record<Locale, string>> = {};
+  for (const l of locales) {
+    const s = postTranslations(locale, slug)[l];
+    if (s && fs.existsSync(path.join(blogDir(l), `${s}.mdx`))) translations[l] = s;
+  }
+  return translations;
 }
 
 export function formatDate(date: string, locale: Locale): string {

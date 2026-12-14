@@ -8,12 +8,12 @@ import { JsonLd } from '@/components/JsonLd';
 import { mdxComponents } from '@/components/mdx';
 import { MorePosts } from '@/components/MorePosts';
 import { AUTHOR_NAME } from '@/lib/config';
-import { getDictionary, isLocale, locales } from '@/lib/i18n';
+import { getDictionary, isLocale, locales, type Locale } from '@/lib/i18n';
 import { articleLd, breadcrumbLd } from '@/lib/jsonld';
 import {
   formatDate,
-  getLocalesForSlug,
   getPost,
+  getPostTranslations,
   getPostSlugs,
   getRelatedPosts,
 } from '@/lib/posts';
@@ -36,12 +36,17 @@ export async function generateMetadata({
   if (!isLocale(locale)) return {};
   const post = getPost(locale, slug);
   if (!post) return {};
+  const translations = getPostTranslations(locale, slug);
+  const available = locales.filter((l) => translations[l]);
+  const localePaths: Partial<Record<Locale, string>> = {};
+  for (const l of available) localePaths[l] = `/blog/${translations[l]}`;
   return buildMetadata({
     locale,
     path: `/blog/${slug}`,
     title: post.title,
     description: post.description,
-    availableLocales: getLocalesForSlug(slug),
+    availableLocales: available,
+    localePaths,
     image: post.image,
     ogType: 'article',
     publishedTime: post.date,

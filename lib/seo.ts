@@ -13,6 +13,11 @@ type BuildMetadataArgs = {
    * only for these — never toward URLs that would 404 (plan correction C2).
    */
   availableLocales: Locale[];
+  /**
+   * Per-locale path for routes whose path differs by locale (translated post
+   * slugs). Locales missing here use `path`.
+   */
+  localePaths?: Partial<Record<Locale, string>>;
   /** OG/Twitter image override (absolute path). Defaults to the locale feature graphic. */
   image?: string;
   ogType?: 'website' | 'article';
@@ -33,6 +38,7 @@ export function buildMetadata({
   title,
   description,
   availableLocales,
+  localePaths,
   image,
   ogType = 'website',
   noindex = false,
@@ -43,11 +49,11 @@ export function buildMetadata({
 
   const languages: Record<string, string> = {};
   for (const l of availableLocales) {
-    languages[l] = `${SITE_URL}/${l}${path}`;
+    languages[l] = `${SITE_URL}/${l}${localePaths?.[l] ?? path}`;
   }
   // x-default points at the default locale's version of this route when it exists.
   if (availableLocales.includes(defaultLocale)) {
-    languages['x-default'] = `${SITE_URL}/${defaultLocale}${path}`;
+    languages['x-default'] = `${SITE_URL}/${defaultLocale}${localePaths?.[defaultLocale] ?? path}`;
   }
 
   const ogImage = image ?? `/images/og/${locale}.png`;

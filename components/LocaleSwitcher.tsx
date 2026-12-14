@@ -3,7 +3,7 @@
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { localeNames, locales, type Locale } from '@/lib/i18n';
-import { POST_LOCALES, RESTRICTED_ROUTES } from '@/lib/routes';
+import { postTranslations, RESTRICTED_ROUTES } from '@/lib/routes';
 
 // Segmented pill switcher on dark bands (shuri §6). Each segment links to the
 // SAME path in the target locale only when it actually exists there; otherwise
@@ -25,11 +25,11 @@ export function LocaleSwitcher({
     const segments = (pathname ?? `/${currentLocale}`).split('/');
     const rest = segments.slice(2); // path after the locale segment
 
-    // Blog post: only offer the translation if it exists in the target locale.
+    // Blog post: only offer the translation if it exists in the target locale,
+    // under its own slug there.
     if (rest[0] === 'blog' && rest[1]) {
-      const slug = rest[1];
-      const available = POST_LOCALES[slug] ?? [currentLocale];
-      return available.includes(target) ? `/${target}/blog/${slug}` : null;
+      const translated = postTranslations(currentLocale, rest[1])[target];
+      return translated ? `/${target}/blog/${translated}` : null;
     }
 
     // Locale-restricted route (e.g. /en/alternatives): unavailable elsewhere.

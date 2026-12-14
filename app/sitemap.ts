@@ -1,7 +1,7 @@
 import type { MetadataRoute } from 'next';
 import { SEO_TEMPLATE_UPDATED, SITE_URL } from '@/lib/config';
 import { defaultLocale, locales, type Locale } from '@/lib/i18n';
-import { getLatestPosts, getPostSlugs, getPosts } from '@/lib/posts';
+import { getLatestPosts, getPostTranslations, getPosts } from '@/lib/posts';
 
 // Last content change of the About page (bump by hand when its copy changes).
 const ABOUT_UPDATED = '2026-12-14';
@@ -14,10 +14,17 @@ const SHARED_PATHS = ['', '/blog', '/about'] as const;
 // Alternates for a route, restricted to the locales that really have it, plus
 // x-default=en (plan correction C2 — never point at a URL that would 404).
 function languagesFor(available: Locale[], path: string) {
+  return languagesForPaths(Object.fromEntries(available.map((l) => [l, path])));
+}
+
+// Same, for a route whose path differs by locale (translated post slugs).
+function languagesForPaths(paths: Partial<Record<Locale, string>>) {
   const languages: Record<string, string> = {};
-  for (const l of available) languages[l] = `${SITE_URL}/${l}${path}`;
-  if (available.includes(defaultLocale)) {
-    languages['x-default'] = `${SITE_URL}/${defaultLocale}${path}`;
+  for (const l of locales) {
+    if (paths[l] !== undefined) languages[l] = `${SITE_URL}/${l}${paths[l]}`;
+  }
+  if (paths[defaultLocale] !== undefined) {
+    languages['x-default'] = `${SITE_URL}/${defaultLocale}${paths[defaultLocale]}`;
   }
   return languages;
 }
@@ -61,14 +68,19 @@ export default function sitemap(): MetadataRoute.Sitemap {
     alternates: { languages: languagesFor(['en'], '/alternatives') },
   });
 
-  // Blog posts — alternates restricted to the locales where the slug exists.
+  // Blog posts — alternates restricted to the versions of the post that exist
+  // (same slug or a translated slug registered in POST_TRANSLATIONS).
   for (const locale of locales) {
     for (const post of getPosts(locale)) {
-      const available = locales.filter((l) => getPostSlugs(l).includes(post.slug));
+      const translations = getPostTranslations(locale, post.slug);
+      const paths: Partial<Record<Locale, string>> = {};
+      for (const l of locales) {
+        if (translations[l]) paths[l] = `/blog/${translations[l]}`;
+      }
       entries.push({
         url: `${SITE_URL}/${locale}/blog/${post.slug}`,
         lastModified: laterDate(post.updated || post.date, SEO_TEMPLATE_UPDATED),
-        alternates: { languages: languagesFor(available, `/blog/${post.slug}`) },
+        alternates: { languages: languagesForPaths(paths) },
       });
     }
   }

@@ -78,7 +78,9 @@ merging anything that touches routes or blog posts:
 - **New locale-specific route or post translation** → register it in
   `lib/routes.ts`: `RESTRICTED_ROUTES` for a route that only exists in some
   locales (e.g. `/en/alternatives`), `POST_LOCALES` for a blog slug once it
-  exists in more than one locale. The `LocaleSwitcher` is a client component
+  exists in more than one locale under the same slug, `POST_TRANSLATIONS` for
+  posts on the same topic with a different slug per locale (they become each
+  other's hreflang and sitemap alternates). The `LocaleSwitcher` is a client component
   and can't read the filesystem, so it relies on this file to avoid linking to
   a 404.
 - **`PostChart` in MDX** → always pass `data` as a JSON *string*, never a JS
@@ -133,5 +135,6 @@ proxy.ts              root `/` locale-detect redirect
    produced (`.jpg` if the script downgraded it).
 3. Cite sources for any statistic, ideally with a `PostChart` (JSON-string
    `data`, see the release checklist above).
-4. If the post is a translation of an existing slug, add it to
-   `POST_LOCALES` in `lib/routes.ts`.
+4. If the post is a translation of an existing post, add it to
+   `POST_LOCALES` (same slug) or `POST_TRANSLATIONS` (different slug) in
+   `lib/routes.ts`.
