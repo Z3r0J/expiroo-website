@@ -1,4 +1,4 @@
-import { PARENT_COMPANY, PARENT_COMPANY_URL, PLAY_URL, SITE_URL } from './config';
+import { AUTHOR_NAME, PARENT_COMPANY, PARENT_COMPANY_URL, PLAY_URL, SITE_URL } from './config';
 import type { Dictionary, Locale } from './i18n';
 import type { PostMeta } from './posts';
 
@@ -11,6 +11,19 @@ import type { PostMeta } from './posts';
 const ORGANIZATION_ID = `${SITE_URL}/#organization`;
 const APP_ID = `${SITE_URL}/#app`;
 const WEBSITE_ID = `${SITE_URL}/#website`;
+const AUTHOR_ID = `${SITE_URL}/#author`;
+
+/** The blog's author. `url` is the About page of the locale being viewed. */
+function authorLd(locale: Locale) {
+  return {
+    '@type': 'Person',
+    '@id': AUTHOR_ID,
+    name: AUTHOR_NAME,
+    url: `${SITE_URL}/${locale}/about`,
+    jobTitle: 'Software developer',
+    worksFor: { '@type': 'Organization', name: PARENT_COMPANY, url: PARENT_COMPANY_URL },
+  };
+}
 
 export function articleLd(locale: Locale, post: PostMeta) {
   const url = `${SITE_URL}/${locale}/blog/${post.slug}`;
@@ -28,7 +41,7 @@ export function articleLd(locale: Locale, post: PostMeta) {
     inLanguage: locale,
     mainEntityOfPage: url,
     url,
-    author: { '@type': 'Organization', name: 'Expiroo', url: SITE_URL },
+    author: authorLd(locale),
     publisher: {
       '@type': 'Organization',
       name: 'Expiroo',
@@ -105,6 +118,21 @@ export function organizationLd() {
       name: PARENT_COMPANY,
       url: PARENT_COMPANY_URL,
     },
+  };
+}
+
+/** About page: who makes Expiroo and writes the blog. */
+export function aboutPageLd(locale: Locale, title: string, description: string) {
+  const url = `${SITE_URL}/${locale}/about`;
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'AboutPage',
+    name: title,
+    description,
+    url,
+    inLanguage: locale,
+    mainEntity: authorLd(locale),
+    publisher: { '@id': ORGANIZATION_ID },
   };
 }
 

@@ -1,11 +1,13 @@
 import type { Metadata } from 'next';
 import Image from 'next/image';
+import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { MDXRemote } from 'next-mdx-remote/rsc';
 import remarkGfm from 'remark-gfm';
 import { JsonLd } from '@/components/JsonLd';
 import { mdxComponents } from '@/components/mdx';
 import { MorePosts } from '@/components/MorePosts';
+import { AUTHOR_NAME } from '@/lib/config';
 import { getDictionary, isLocale, locales } from '@/lib/i18n';
 import { articleLd, breadcrumbLd } from '@/lib/jsonld';
 import {
@@ -70,6 +72,15 @@ export default async function PostPage({
           )}
           <h1 className="text-headline mt-3 max-w-3xl text-white">{post.title}</h1>
           <p className="mt-4 text-sm text-white/60">
+            {`${dict.blog.by} `}
+            <Link
+              href={`/${locale}/about`}
+              rel="author"
+              className="font-medium text-white/80 underline-offset-4 hover:text-white hover:underline"
+            >
+              {AUTHOR_NAME}
+            </Link>
+            {' · '}
             <time dateTime={post.date}>{formatDate(post.date, locale)}</time>
             {post.updated && post.updated !== post.date && (
               <>

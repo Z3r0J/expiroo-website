@@ -95,6 +95,15 @@ export type Dictionary = {
     related: string;
     allPosts: string;
     updated: string;
+    by: string;
+  };
+  about: {
+    title: string;
+    description: string;
+    heading: string;
+    lead: string;
+    sections: { heading: string; body: string[] }[];
+    contactCta: string;
   };
   contact: {
     eyebrow: string;
@@ -119,6 +128,7 @@ export type Dictionary = {
     productHeading: string;
     blog: string;
     contact: string;
+    about: string;
     alternatives?: string;
     legalHeading: string;
     privacy: string;
@@ -263,6 +273,38 @@ const en: Dictionary = {
     related: 'Keep reading',
     allPosts: 'All articles',
     updated: 'Updated',
+    by: 'By',
+  },
+  about: {
+    title: 'About Expiroo · Who writes these guides',
+    description:
+      'Expiroo is an Android food expiry tracker made by Jean Carlos Reyes at FusionCore Apps. How the blog guides are researched, sourced and updated.',
+    heading: 'About Expiroo',
+    lead: 'Expiroo is a food expiry tracker for Android. One developer at FusionCore Apps builds the app and writes the guides on this blog.',
+    sections: [
+      {
+        heading: 'Who makes Expiroo',
+        body: [
+          'Jean Carlos Reyes is a software developer and runs FusionCore Apps, an independent Android app studio. He builds Expiroo and writes the guides on this blog.',
+          'The app keeps your fridge, freezer and pantry on your phone, works without an account, and reminds you before something expires.',
+        ],
+      },
+      {
+        heading: 'How the guides are written',
+        body: [
+          'Food-safety guides rely on official agencies and university extension services, such as the FDA and USDA in the US, the BfR and Verbraucherzentrale in Germany, and AESAN in Spain. Each article links the sources it uses.',
+          'Figures and statistics are only published with a source. When a claim cannot be verified, it is left out or marked as unverified.',
+          'Articles about expired food include a note that they are general guidance, not medical advice. When in doubt, follow the label and your senses, and throw it out.',
+        ],
+      },
+      {
+        heading: 'Updates and corrections',
+        body: [
+          'When a source changes or a reader points out a mistake, the article is corrected and the update date at the top changes.',
+        ],
+      },
+    ],
+    contactCta: 'Spotted a mistake? Tell us on the contact page.',
   },
   contact: {
     eyebrow: 'Contact',
@@ -287,6 +329,7 @@ const en: Dictionary = {
     productHeading: 'Product',
     blog: 'Blog',
     contact: 'Contact',
+    about: 'About',
     alternatives: 'Alternatives',
     legalHeading: 'Legal',
     privacy: 'Privacy',
@@ -427,6 +470,38 @@ const es: Dictionary = {
     related: 'Sigue leyendo',
     allPosts: 'Todos los artículos',
     updated: 'Actualizado',
+    by: 'Por',
+  },
+  about: {
+    title: 'Sobre Expiroo · Quién escribe estas guías',
+    description:
+      'Expiroo es una app Android para controlar fechas de vencimiento, hecha por Jean Carlos Reyes en FusionCore Apps. Cómo se investigan, citan y actualizan las guías.',
+    heading: 'Sobre Expiroo',
+    lead: 'Expiroo es una app para Android que controla las fechas de vencimiento de tu comida. Un desarrollador de FusionCore Apps hace la app y escribe las guías de este blog.',
+    sections: [
+      {
+        heading: 'Quién hace Expiroo',
+        body: [
+          'Jean Carlos Reyes es desarrollador de software y dirige FusionCore Apps, un estudio independiente de apps para Android. Desarrolla Expiroo y escribe las guías de este blog.',
+          'La app guarda en tu teléfono lo que tienes en el refrigerador, el congelador y la despensa, funciona sin cuenta y te avisa antes de que algo se venza.',
+        ],
+      },
+      {
+        heading: 'Cómo se escriben las guías',
+        body: [
+          'Las guías de seguridad alimentaria se basan en agencias oficiales y servicios universitarios, como la FDA y el USDA en Estados Unidos, AESAN en España y los organismos de salud de México y Argentina. Cada artículo enlaza las fuentes que usa.',
+          'Las cifras y estadísticas solo se publican con su fuente. Si un dato no se puede verificar, se omite o se marca como no verificado.',
+          'Los artículos sobre comida vencida incluyen un aviso de que son orientación general, no consejo médico. Ante la duda, sigue la etiqueta y tus sentidos, y bótalo.',
+        ],
+      },
+      {
+        heading: 'Actualizaciones y correcciones',
+        body: [
+          'Cuando una fuente cambia o alguien señala un error, el artículo se corrige y cambia la fecha de actualización que aparece arriba.',
+        ],
+      },
+    ],
+    contactCta: '¿Viste un error? Avísanos en la página de contacto.',
   },
   contact: {
     eyebrow: 'Contacto',
@@ -451,6 +526,7 @@ const es: Dictionary = {
     productHeading: 'Producto',
     blog: 'Blog',
     contact: 'Contacto',
+    about: 'Sobre Expiroo',
     legalHeading: 'Legal',
     privacy: 'Privacidad',
     imprint: 'Aviso legal',
@@ -596,6 +672,38 @@ const de: Dictionary = {
     related: 'Weiterlesen',
     allPosts: 'Alle Artikel',
     updated: 'Aktualisiert',
+    by: 'Von',
+  },
+  about: {
+    title: 'Über Expiroo · Wer diese Ratgeber schreibt',
+    description:
+      'Expiroo ist ein Haltbarkeits-Tracker für Android von Jean Carlos Reyes bei FusionCore Apps. So werden die Ratgeber im Blog recherchiert, belegt und aktualisiert.',
+    heading: 'Über Expiroo',
+    lead: 'Expiroo ist ein Haltbarkeits-Tracker für Android. Ein Entwickler bei FusionCore Apps baut die App und schreibt die Ratgeber in diesem Blog.',
+    sections: [
+      {
+        heading: 'Wer Expiroo macht',
+        body: [
+          'Jean Carlos Reyes ist Softwareentwickler und führt FusionCore Apps, ein unabhängiges Studio für Android-Apps. Er entwickelt Expiroo und schreibt die Ratgeber in diesem Blog.',
+          'Die App behält Kühlschrank, Gefrierfach und Vorratsschrank auf deinem Handy im Blick, funktioniert ohne Konto und erinnert dich, bevor etwas abläuft.',
+        ],
+      },
+      {
+        heading: 'Wie die Ratgeber entstehen',
+        body: [
+          'Ratgeber zur Lebensmittelsicherheit stützen sich auf offizielle Stellen wie BfR, BZfE und Verbraucherzentrale in Deutschland sowie FDA und USDA in den USA. Jeder Artikel verlinkt seine Quellen.',
+          'Zahlen und Statistiken erscheinen nur mit Quelle. Was sich nicht belegen lässt, fällt weg oder wird als ungeprüft gekennzeichnet.',
+          'Artikel zu abgelaufenen Lebensmitteln enthalten einen Hinweis, dass sie allgemeine Orientierung sind und keine medizinische Beratung. Im Zweifel: Etikett und Sinne prüfen und lieber wegwerfen.',
+        ],
+      },
+      {
+        heading: 'Aktualisierungen und Korrekturen',
+        body: [
+          'Wenn sich eine Quelle ändert oder jemand auf einen Fehler hinweist, wird der Artikel korrigiert und das Aktualisierungsdatum oben ändert sich.',
+        ],
+      },
+    ],
+    contactCta: 'Fehler entdeckt? Sag uns Bescheid über die Kontaktseite.',
   },
   contact: {
     eyebrow: 'Kontakt',
@@ -620,6 +728,7 @@ const de: Dictionary = {
     productHeading: 'Produkt',
     blog: 'Blog',
     contact: 'Kontakt',
+    about: 'Über Expiroo',
     legalHeading: 'Rechtliches',
     privacy: 'Datenschutz',
     imprint: 'Impressum',
