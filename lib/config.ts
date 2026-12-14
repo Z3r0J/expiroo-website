@@ -14,7 +14,7 @@ export const SITE_URL = 'https://expiroo.app';
 // sitemap <lastmod> of posts and home pages. Bump it by hand in the deploy that
 // changes that template; never derive it from `new Date()` (a build date is not
 // a content change).
-export const SEO_TEMPLATE_UPDATED = '2026-11-19';
+export const SEO_TEMPLATE_UPDATED = '2026-12-14';
 
 // Public Google Play listing (live since 2026-11-18). Every download CTA
 // (`PlayButton`) links here directly.
